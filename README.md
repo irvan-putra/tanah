@@ -28,6 +28,9 @@ a roadmap of what has to be decided before any of it could be built.
 - `tests/`: what the model must say, including every case where it must refuse.
 - `tools/check.sh`: every check, in one command.
 
+The research note that works the question through, and where the kernel line actually falls,
+is on Kaji: [The smallest kernel, and what carries people and accounts](https://vanipy.com/kaji/smallest-multi-user-kernel/).
+
 The model is a model. It proves what the rules say about a written log of events. It does
 not prove anything about memory protection, scheduling, drivers or a real device.
 
