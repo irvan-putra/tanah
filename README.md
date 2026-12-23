@@ -63,7 +63,26 @@ The same command is what CI runs. No check reaches the network or any other proj
 
 Open:
 
-ROADMAP_ITEMS
+Tenancy and the session model first:
+
+- [Persist the session log and replay it on start](https://github.com/irvan-putra/tanah/issues/2)
+- [Say who may open a session](https://github.com/irvan-putra/tanah/issues/3)
+- [Decide who holds an account](https://github.com/irvan-putra/tanah/issues/4)
+- [Deliver a revocation to a device that is offline](https://github.com/irvan-putra/tanah/issues/5)
+- [Expiry and idle timeout, and the clock they need](https://github.com/irvan-putra/tanah/issues/6)
+- [Order two live sessions writing to one account](https://github.com/irvan-putra/tanah/issues/7)
+
+Then the isolation boundary:
+
+- [Draw the isolation boundary](https://github.com/irvan-putra/tanah/issues/8)
+- [Put each session's secrets behind the boundary](https://github.com/irvan-putra/tanah/issues/9)
+
+Then what a smallest kernel would have to provide, and what tanah refuses to be:
+
+- [Write down what the smallest kernel must provide](https://github.com/irvan-putra/tanah/issues/10)
+- [Keep tanah out of the things it says it is not](https://github.com/irvan-putra/tanah/issues/11)
+
+Each issue says what has to be decided and what closing it means. None of them is built.
 
 ## Licence
 
