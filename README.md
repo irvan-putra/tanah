@@ -1,0 +1,74 @@
+# tanah
+
+The smallest system that can hold several people, several devices and several accounts at
+once, while they are all in use.
+
+The question: what is the least a machine has to do before a phone, a laptop and a shared
+kiosk can be signed into the same accounts, by different people, at the same time, without
+any of them quietly acting as one of the others?
+
+Nothing here is a kernel. There is no boot, no image, no process table. What exists is a
+written model of the tenancy and session semantics, a design note that fixes the words, and
+a roadmap of what has to be decided before any of it could be built.
+
+## What tanah is not
+
+- Not a Linux distribution, and not a fork of one.
+- Not a container runtime, a hypervisor or a browser sandbox.
+- Not an account system for one product: accounts here are the thing being held, not the
+  thing being sold.
+- Not a claim that a smaller kernel is easy, or that this one exists.
+
+## What is here
+
+- `tanah/model.py`: the model. Sessions, focus, overlap, revocation, and what a request is
+  allowed to resolve to. Standard library only, no I/O, no clock, no network.
+- `docs/terms.md`: the terms the model uses, precisely: person, device, account, session,
+  focus, overlap, and what "same time" means for each.
+- `tests/`: what the model must say, including every case where it must refuse.
+- `tools/check.sh`: every check, in one command.
+
+The model is a model. It proves what the rules say about a written log of events. It does
+not prove anything about memory protection, scheduling, drivers or a real device.
+
+## What the model says
+
+- A session is one person, signed into one account, on one device, from one step in the log
+  to another. It is the unit of revocation.
+- A device shows one of its live sessions at a time, and an action made on the device itself
+  answers to that session.
+- A request arriving without a screen must name the account, or there must be exactly one
+  live session that fits. Two candidates and the model refuses: it does not pick the
+  focused one, the newest one, or the first one.
+- Two devices on one account are normal. The model reports the overlap and keeps both
+  sessions live.
+- Revoking a session ends that session only. Ending every session of an account is a
+  separate event, on every device.
+- A closed session never answers again, and the log keeps every step, so what a request
+  would have resolved to before a revocation is still answerable.
+
+## Checks
+
+One command, no dependencies beyond a shell and python3:
+
+```sh
+sh tools/check.sh
+```
+
+It runs the tests under the standard library's own tracer and fails if any line of this
+repository's Python was not executed, then fails if a model file was never loaded at all.
+The same command is what CI runs. No check reaches the network or any other project's site.
+
+## Roadmap
+
+Open:
+
+ROADMAP_ITEMS
+
+## Licence
+
+AGPL-3.0. See [LICENSE](LICENSE).
+
+---
+
+Built with AI assistance. Not everything by Irvan.
