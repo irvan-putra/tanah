@@ -56,7 +56,11 @@ sh tools/check.sh
 ```
 
 It runs the tests under the standard library's own tracer and fails if any line of this
-repository's Python was not executed, then fails if a model file was never loaded at all.
+repository's Python was not executed. The tests include an exhaustive walk of every event
+sequence of length three over the model's events, checking the rules on every state it
+reaches: no closed session answers, a live session's account and device are the ones it was
+opened with, and the reported overlaps are exactly the accounts with more than one live
+session.
 The same command is what CI runs. No check reaches the network or any other project's site.
 
 ## Roadmap
