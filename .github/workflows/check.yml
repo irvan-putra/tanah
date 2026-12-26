@@ -4,6 +4,9 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: write
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -11,6 +14,26 @@ jobs:
       - uses: actions/checkout@v4
       - name: Every check, the same command as locally
         run: sh tools/check.sh
+      - name: Record this run's coverage in the repository
+        # The history lives where the work does. This gate counts lines with the stdlib tracer,
+        # so the point is lines only: statements, branches and functions are left empty rather
+        # than copied from the one figure this format has.
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          test -d .coverage-raw || { echo "no trace output found, so nothing was recorded"; exit 1; }
+          python3 ci/coverage_point.py --trace .coverage-raw
+          git config user.name irvan-putra
+          git config user.email irvan.putra@gmail.com
+          git add coverage-history.json
+          if git diff --cached --quiet; then echo "this run is already recorded"; exit 0; fi
+          git commit -q -m "chore: record this run's coverage"
+          if git push -q; then echo pushed; exit 0; fi
+          git fetch -q origin main
+          git checkout -q origin/main -- coverage-history.json
+          python3 ci/coverage_point.py --trace .coverage-raw
+          git add coverage-history.json
+          git commit -q -m "chore: record this run's coverage" || true
+          git push
 
   identity:
     # The reusable workflow asks for contents: read, and a caller whose own
