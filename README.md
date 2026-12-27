@@ -88,6 +88,7 @@ Then what a smallest kernel would have to provide, and what tanah refuses to be:
 
 - [Write down what the smallest kernel must provide](https://github.com/irvan-putra/tanah/issues/10)
 - [Keep tanah out of the things it says it is not](https://github.com/irvan-putra/tanah/issues/11)
+- [Mutation testing: mutmut, the gate and the first measurement](https://github.com/irvan-putra/tanah/issues/12)
 
 Each issue says what has to be decided and what closing it means. None of them is built.
 
