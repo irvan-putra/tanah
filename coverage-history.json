@@ -1,55 +1,55 @@
 {
- "started": "2026-12-26",
- "points": [
-  {
-   "run_id": "51951011887",
-   "run_at": "2026-12-26T13:11:58Z",
-   "statements": null,
-   "branches": null,
-   "functions": null,
-   "lines": 100.0,
-   "lines_covered": 404,
-   "lines_total": 404
-  },
-  {
-   "run_id": "52072020177",
-   "run_at": "2026-12-27T06:59:06Z",
-   "statements": null,
-   "branches": null,
-   "functions": null,
-   "lines": 100.0,
-   "lines_covered": 404,
-   "lines_total": 404
-  },
-  {
-   "run_id": "52088457856",
-   "run_at": "2026-12-27T09:52:50Z",
-   "statements": null,
-   "branches": null,
-   "functions": null,
-   "lines": 100.0,
-   "lines_covered": 404,
-   "lines_total": 404
-  },
-  {
-   "run_id": "52093827646",
-   "run_at": "2026-12-27T10:42:46Z",
-   "statements": null,
-   "branches": null,
-   "functions": null,
-   "lines": 100.0,
-   "lines_covered": 404,
-   "lines_total": 404
-  },
-  {
-   "run_id": "52229137113",
-   "run_at": "2026-12-28T05:25:27Z",
-   "statements": null,
-   "branches": null,
-   "functions": null,
-   "lines": 100.0,
-   "lines_covered": 404,
-   "lines_total": 404
-  }
- ]
+  "started": "2026-12-26",
+  "points": [
+    {
+      "run_id": "51951011887",
+      "run_at": "2026-12-26T13:11:58Z",
+      "statements": null,
+      "branches": null,
+      "functions": null,
+      "lines": 100.0,
+      "lines_covered": 404,
+      "lines_total": 404
+    },
+    {
+      "run_id": "52072020177",
+      "run_at": "2026-12-27T06:59:06Z",
+      "statements": null,
+      "branches": null,
+      "functions": null,
+      "lines": 100.0,
+      "lines_covered": 404,
+      "lines_total": 404
+    },
+    {
+      "run_id": "52088457856",
+      "run_at": "2026-12-27T09:52:50Z",
+      "statements": null,
+      "branches": null,
+      "functions": null,
+      "lines": 100.0,
+      "lines_covered": 404,
+      "lines_total": 404
+    },
+    {
+      "run_id": "52093827646",
+      "run_at": "2026-12-27T10:42:46Z",
+      "statements": null,
+      "branches": null,
+      "functions": null,
+      "lines": 100.0,
+      "lines_covered": 404,
+      "lines_total": 404
+    },
+    {
+      "run_id": "52229137113",
+      "run_at": "2026-12-28T05:25:27Z",
+      "statements": null,
+      "branches": null,
+      "functions": null,
+      "lines": 100.0,
+      "lines_covered": 404,
+      "lines_total": 404
+    }
+  ]
 }
