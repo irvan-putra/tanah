@@ -180,6 +180,16 @@
    "lines": 100.0,
    "lines_covered": 404,
    "lines_total": 404
+  },
+  {
+   "run_id": "53221688125",
+   "run_at": "2027-01-02T00:29:39Z",
+   "statements": null,
+   "branches": null,
+   "functions": null,
+   "lines": 100.0,
+   "lines_covered": 404,
+   "lines_total": 404
   }
  ]
 }
